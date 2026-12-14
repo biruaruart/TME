@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TME 魔法百科全書</title>
+<meta name="claude:search" content="一個奇幻世界的魔法百科全書網站，以圖書館分類法編排。讀者可以瀏覽容器共生生物的圖鑑條目、依類號逐層查閱分類、查看館藏書目並用關鍵字檢索。米色紙張與深棕墨色的書卷風格，類似圖書館的線上目錄 OPAC。">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-tc@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-tc@5/700.css">
+<style>
+:root{
+  --paper:#EAE0CE; --page:#F6F0E3; --line:#CDBEA2; --ink:#2A1F0E; --sub:#6B5A44;
+  --brown:#4A3826; --maroon:#7A2424; --gold:#A8842C; --mute:#9A8B74;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;line-height:1.75;font-size:16px}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:3px double var(--brown);background:var(--page)}
+header.top .wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding-top:14px;padding-bottom:10px}
+.brand{text-decoration:none;display:flex;flex-direction:column;line-height:1.2}
+.brand b{font-size:22px;letter-spacing:.12em}
+.brand small{font-size:11px;color:var(--sub);letter-spacing:.2em}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{text-decoration:none;padding:6px 12px;border:1px solid transparent;font-size:15px}
+nav a.on,nav a:hover{border-color:var(--brown);background:var(--paper)}
+main{padding:32px 0 60px;min-height:70vh}
+h1{font-size:28px;margin:0 0 6px;letter-spacing:.06em}
+h2{font-size:20px;margin:36px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line);letter-spacing:.05em}
+.lead{color:var(--sub);margin:0 0 24px}
+.call{display:inline-block;background:var(--brown);color:#F3E3B5;font-size:13px;padding:1px 8px;letter-spacing:.04em;font-family:Georgia,"Noto Serif TC",serif;white-space:nowrap}
+.call.ban{background:var(--maroon)}
+.ban-mark{display:inline-block;border:2px solid var(--maroon);color:var(--maroon);font-weight:700;padding:0 6px;transform:rotate(-6deg);font-size:14px;margin-right:6px}
+.tag{display:inline-block;border:1px solid var(--sub);color:var(--sub);font-size:12px;padding:0 6px;margin:0 4px 4px 0}
+.panel{background:var(--page);border:1px solid var(--line);box-shadow:0 1px 0 #fff8 inset}
+/* home */
+.preface{padding:28px 32px;position:relative}
+.preface p{margin:0 0 10px;text-indent:2em}
+.preface .sign{text-align:right;color:var(--sub);font-size:14px;text-indent:0;margin-top:14px}
+.entry-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}
+.entry-grid a{text-decoration:none;padding:18px 20px}
+.entry-grid a:hover{border-color:var(--brown)}
+.entry-grid b{display:block;font-size:18px}
+.entry-grid span{color:var(--sub);font-size:14px}
+.strip{display:flex;gap:8px;justify-content:space-between;align-items:flex-end;margin:6px 0 26px;flex-wrap:wrap}
+.strip a{flex:1 1 120px;display:flex;justify-content:center}
+.strip img{height:150px;max-width:100%;object-fit:contain;transition:transform .2s}
+.strip a:hover img{transform:translateY(-4px) rotate(-2deg)}
+.entry-grid .stat,.stat{font-family:Georgia,serif;font-size:26px;color:var(--maroon)}
+/* species cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{text-decoration:none;padding:14px 14px 16px;display:flex;flex-direction:column;gap:6px;transition:transform .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--brown)}
+.card .pic{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 55%,#fff6 0,transparent 70%)}
+.card img{max-width:88%;max-height:88%;object-fit:contain}
+.card .nm{font-size:18px;font-weight:700}
+.card .nm small{font-weight:400;color:var(--sub);font-size:14px}
+.card .la{font-style:italic;color:var(--sub);font-size:13px;font-family:Georgia,serif}
+.placeholder{width:70%;aspect-ratio:1/1;border:1.5px dashed var(--mute);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:14px;letter-spacing:.2em}
+/* species page */
+.crumb{font-size:14px;color:var(--sub);margin-bottom:14px}
+.crumb a{color:var(--sub)}
+.sp-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--brown);padding-bottom:8px;margin-bottom:18px}
+.sp-head h1{margin:0}
+.sp-head .en{font-family:Georgia,serif;font-size:20px;color:var(--sub)}
+.sp-head .en i{font-size:15px}
+.sp{display:grid;grid-template-columns:minmax(260px,5fr) 7fr;gap:24px}
+@media(max-width:760px){.sp{grid-template-columns:1fr}}
+.sp .fig{padding:20px;display:flex;align-items:center;justify-content:center;min-height:320px}
+.sp .fig img{max-width:100%;max-height:420px}
+.obs{padding:6px 22px 18px}
+.obs h3{text-align:center;font-size:17px;letter-spacing:.2em;margin:10px 0 8px}
+.obs h3:before,.obs h3:after{content:"";display:inline-block;width:50px;border-top:1px solid var(--brown);vertical-align:middle;margin:0 10px}
+dl.data{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:8px 0 0}
+dl.data dt{color:var(--sub);white-space:nowrap}
+dl.data dt:before{content:"◇ "}
+dl.data dd{margin:0}
+.note{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.refs li{margin-bottom:6px}
+.meta-line{font-size:13px;color:var(--mute);margin-top:16px}
+/* tables */
+table.list{width:100%;border-collapse:collapse;background:var(--page);border:1px solid var(--line)}
+table.list th{background:var(--brown);color:#F3E3B5;font-weight:400;text-align:left;padding:8px 12px;font-size:14px;letter-spacing:.1em}
+table.list td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+table.list tr.ban td{background:#F1E4DC}
+.redact{color:var(--maroon);font-size:14px}
+.redact:before{content:"";display:inline-block;width:80px;height:10px;background:var(--ink);margin-right:8px;vertical-align:middle;opacity:.85}
+/* browse */
+.tree{list-style:none;padding:0;margin:0}
+.tree ul{list-style:none;padding-left:26px;margin:0;border-left:1px dotted var(--line);margin-left:10px}
+.node{display:flex;align-items:center;gap:10px;padding:5px 8px;cursor:pointer;user-select:none}
+.node:hover{background:var(--page)}
+.node .code{font-family:Georgia,serif;width:52px;color:var(--brown);font-weight:700}
+.node .cnt{margin-left:auto;font-size:12px;color:var(--maroon)}
+.node.empty{color:var(--mute);cursor:default}
+.node.empty .code{color:var(--mute)}
+.node .tw{width:12px;color:var(--sub);font-size:11px}
+.holdings{padding:4px 8px 8px 74px;font-size:15px}
+.holdings a{display:block;padding:2px 0}
+/* search */
+.searchbar{display:flex;gap:8px;margin-bottom:20px}
+.searchbar input{flex:1;font:inherit;padding:10px 14px;border:1px solid var(--brown);background:var(--page)}
+.result{padding:12px 16px;margin-bottom:8px;display:block;text-decoration:none}
+.result:hover{border-color:var(--brown)}
+.kind{font-size:12px;color:var(--sub);margin-right:6px}
+/* guide */
+.guide-code{font-family:Georgia,serif;font-size:30px;letter-spacing:.06em;text-align:center;padding:24px;line-height:1.3}
+.guide-code span{border-bottom:3px solid;padding:0 2px;margin:0 1px}
+.guide-code .c1{border-color:var(--brown)}.guide-code .c2{border-color:var(--gold)}.guide-code .c3{border-color:#5B7A6A}.guide-code .c4{border-color:#4E5F8A}.guide-code .c5{border-color:var(--maroon)}.guide-code .c6{border-color:var(--mute)}
+footer{border-top:3px double var(--brown);padding:18px 0 30px;color:var(--sub);font-size:13px;background:var(--page)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+/* ===== 特藏室：暗色外框，羊皮紙閱讀區 ===== */
+:root{--night:#14100D;--glow:#C9A55A;--lite:#E6D9BE;--dim:#A8987C}
+body{color:var(--lite);background:var(--night) radial-gradient(ellipse 90% 60% at 50% -10%,#3A2C22 0,#1E1712 45%,transparent 75%) no-repeat;background-attachment:fixed;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%);z-index:0}
+header.top,main,footer{position:relative;z-index:1}
+header.top{background:transparent;border-bottom:1px solid #5A4630;box-shadow:0 1px 0 #00000080}
+.brand b{color:var(--glow)}
+.brand small{color:var(--dim)}
+nav a{color:var(--lite)}
+nav a.on,nav a:hover{border-color:var(--glow);background:#C9A55A14;color:var(--glow)}
+h1{color:#F1E4C4;text-shadow:0 0 18px #C9A55A40}
+.lead{color:var(--dim)}
+h2{color:#F1E4C4;border-bottom:none;padding-bottom:0}
+h2:after{content:"";display:block;height:1px;margin-top:8px;background:linear-gradient(90deg,var(--glow),transparent)}
+.crumb,.crumb a{color:var(--dim)}
+.sp-head{border-bottom-color:#5A4630}
+.sp-head .en{color:var(--dim)}
+.panel,table.list{color:var(--ink);box-shadow:0 10px 30px #0008,0 0 0 1px #00000040}
+.card:hover,.result:hover,.entry-grid a:hover{border-color:var(--glow);box-shadow:0 0 0 1px var(--glow),0 0 28px #C9A55A55}
+.refs{color:var(--lite)}
+.refs a{color:var(--lite)}
+.meta-line{color:var(--dim)}
+.searchbar input{color:var(--ink)}
+#res>p{color:var(--dim)!important}
+.desk{padding:18px 22px 10px;margin:8px 0 22px}
+.desk .strip{margin:0}
+table.list tr.ban td{background:#1C1411;color:#CDBB9A;border-top-color:#3A2A20}
+table.list tr.ban .ban-mark{color:#D2554B;border-color:#D2554B}
+table.list tr.ban .redact{color:#D2554B}
+table.list tr.ban .redact:before{background:#5A1A16}
+table.list tr.ban .tag{color:#A8987C;border-color:#6B5A44}
+.redact:before{background:#000}
+footer{background:transparent;border-top:1px solid #5A4630;color:var(--dim)}
+.guide-p p{color:var(--lite)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><b>魔法百科全書</b><small>THE MAGICAL ENCYCLOPEDIA · 1ST ED.</small></a>
+  <nav id="nav">
+    <a href="#" data-r="">首頁</a>
+    <a href="#species" data-r="species">生物圖鑑</a>
+    <a href="#browse" data-r="browse">分類瀏覽</a>
+    <a href="#books" data-r="books">館藏書目</a>
+    <a href="#search" data-r="search">檢索</a>
+    <a href="#guide" data-r="guide">凡例</a>
+  </nav>
+</div></header>
+<main><div class="wrap" id="app">讀取館藏中…</div></main>
+<footer><div class="wrap">
+  <span>魔法協會 編 · 特藏部管理員 B9 編目</span>
+  <span id="src"></span>
+</div></footer>
+
+<script>
+/* ===== 設定 =====
+   SHEET_ID：Google 試算表的 ID。試算表需設為「知道連結的任何人都能檢視」。
+   讀取失敗時會改用下方 FALLBACK 的離線資料。 */
+const SHEET_ID = "19LGLJkrd2asiUJbN3pq1bKc9f1QU1s0_MHG2lbETs7w";
+const IMG_DIR = "img/";
+
+const FALLBACK = {"species": [{"索書號": "M389.1131-A", "物種名": "墨水種", "暱稱": "Inkblot", "學名": "Atramentus noctis", "純度碼": "0", "形態（綱）": "液態感應種", "材質（目）": "書寫／色彩類", "介質（屬）": "墨水", "能量純度": "原初／天然級", "介質": "酸性｜鹼性墨水", "型態": "鼠狀、液態、黏液狀", "啟閉": "開蓋｜墨水乾涸", "體型": "4 cm", "標籤": "觀賞、無害", "起源": "召喚型", "補充": "穩定性高，常見於魔法師使用、製作之墨水。墨水接觸魔法反應後自然誕生。進食僅需墨水，切記注意墨水酸鹼性，以防造成生物死亡。多數喜愛羊皮紙、書籍，討厭乾燥劑、具油性物品。可離開依附瓶一陣子。", "參見": "TME-0007;TME-0008", "圖片": "M389-1131-A.webp", "公開": "是"}, {"索書號": "M389.1131-B", "物種名": "硃砂種", "暱稱": "Cinnabar", "學名": "Atramentus noctis var. cinnabar", "純度碼": "0", "形態（綱）": "液態感應種", "材質（目）": "書寫／色彩類", "介質（屬）": "墨水", "能量純度": "原初／天然級", "介質": "硃砂懸浮液｜硫化汞", "型態": "雀型、液態、流砂狀", "啟閉": "月光｜液體乾涸", "體型": "3.5 cm", "標籤": "祭祀、神聖", "起源": "召喚型", "補充": "穩定性極高，具有一定自我保護能力。忌一般酸性墨水。較常見於祭祀場所所用之紅墨中。體內有細微礦物結晶，光線下呈現紅寶石般光澤。純淨水、月光為食物。好檜木、宣紙、神聖能量之物品。厭惡汙穢之物、潮濕陰暗。傳說召喚出來代表好運將臨。", "參見": "TME-0007;TME-0008", "圖片": "", "公開": "是"}, {"索書號": "M389.1211", "物種名": "陶瓷種", "暱稱": "Grumbleclay", "學名": "Fictilis rotundus", "純度碼": "0", "形態（綱）": "硬質附著種", "材質（目）": "粗製／大眾類", "介質（屬）": "粗陶", "能量純度": "原初／天然級", "介質": "粗陶｜黏土", "型態": "鼠狀、橢圓、沉重", "啟閉": "放在陶罐上｜破損", "體型": "5～7 cm", "標籤": "觀賞、無害", "起源": "召喚型", "補充": "地縛型生物，長壽。高穩定，可學習與土元素共鳴，使醃製食品保存更久。陶罐適應性高，可隨意更換陶器。怕摔，破裂易造成死亡，不幸造成損傷請盡速用裂縫膏修補。吸收大氣沙塵或給予黏土進食。喜愛醃過蔬菜的罐子、被砂紙拋光。厭惡乾燥、高溫。", "參見": "TME-0007;TME-0008", "圖片": "M389-1211.webp", "公開": "是"}, {"索書號": "M389.1271", "物種名": "蒸籠種", "暱稱": "Mistwrap", "學名": "Calidus molli", "純度碼": "0", "形態（綱）": "硬質附著種", "材質（目）": "食事／發酵類", "介質（屬）": "蒸籠", "能量純度": "原初／天然級", "介質": "竹｜麵粉", "型態": "鼠狀、燒賣狀", "啟閉": "產生蒸氣｜腐壞食材", "體型": "3～4 cm", "標籤": "聞味、無害", "起源": "召喚型", "補充": "與蒸籠共生，請保存好蒸籠。頭上常頂著目前蒸煮的項目，拿走會生氣（會排出有溫度氣體，請小心）。常以麵粉、吃正在蒸煮的項目為食，發現食材壞掉會咬出蒸籠來抗議。喜愛麵粉、熱蒸氣。厭惡乾燥、腐壞食物（可能造成死亡）。", "參見": "TME-0007;TME-0008", "圖片": "M389-1271.webp", "公開": "是"}, {"索書號": "M389.1151", "物種名": "茶壺種", "暱稱": "Brewmutter", "學名": "Theacus mutabilis", "純度碼": "0", "形態（綱）": "液態感應種", "材質（目）": "精緻／工藝類", "介質（屬）": "茶湯", "能量純度": "原初／天然級", "介質": "茶水｜植物萃取", "型態": "鼠狀、茶包狀", "啟閉": "注入熱水｜乾涸", "體型": "4 cm", "標籤": "觀賞、無害", "起源": "召喚型", "補充": "體色隨茶葉變化，如想保有純茶色，替換茶前可先泡熱開水。標籤會隨著茶溫變色（尚未觀測到變化規則）。身體為潮濕毛絨，出壺通常會在附近抖乾，請準備布擦拭。喜愛溫熱水以及被撫摸。不愛被搖晃，尤其在壺內。", "參見": "TME-0007;TME-0008", "圖片": "M389-1151.webp", "公開": "是"}, {"索書號": "M389.1251", "物種名": "青花瓷種", "暱稱": "Celadon", "學名": "Caelestinus antiquus", "純度碼": "0", "形態（綱）": "硬質附著種", "材質（目）": "精緻／工藝類", "介質（屬）": "青花瓷", "能量純度": "原初／天然級", "介質": "精緻瓷｜釉料", "型態": "鼠狀、虎狀、圓型", "啟閉": "猜測與年份有關（未知）", "體型": "4～6 cm", "標籤": "觀賞、古物、稀有", "起源": "不明（疑似自生）", "補充": "古文明器物中產生的生物，現今發現個體判斷都已存在許久。青花紋路會隨著季節變化，屬正常。目前出土許多青花瓷器，各類喜好通常與對應器物有關，如瓶是花卉。瓶與本體皆易碎，請多加注意。厭惡髒汙、灰塵。", "參見": "TME-0010;TME-0008", "圖片": "M389-1251.webp", "公開": "是"}, {"索書號": "M389.1181", "物種名": "藥水瓶種", "暱稱": "（待定）", "學名": "Venenum dulcis", "純度碼": "0", "形態（綱）": "液態感應種", "材質（目）": "煉金／魔藥類", "介質（屬）": "秘藥", "能量純度": "原初／天然級", "介質": "藥劑｜煉金藥劑｜化學物", "型態": "鼠狀、液狀、黏稠狀", "啟閉": "搖晃瓶身｜自身揮發", "體型": "3～5 cm", "標籤": "觀賞、低危、稀有", "起源": "召喚型", "補充": "多數藥水為直接使用，近期才有許多純觀賞用生物被創造。多數此類藥劑為中性，較無害，但建議取得後找鑑定師、製藥師鑑定藥水內容，再做上手等接觸。脾氣不一，判斷與藥水內容有關。多數喜愛富含礦物質溶液，厭惡風、陽光、急速溫度差。", "參見": "TME-0007;TME-0008", "圖片": "M389-1181.webp", "公開": "是"}], "books": [{"登錄號": "TME-0001", "索書號": "040", "特藏": "", "書名": "魔法百科全書 第一版", "摘要": "魔法協會編纂之百科全書，依 MEC 魔法百科全書編目系統編排，由知識起源始，終於藝術。", "狀態": "編纂中", "公開": "是"}, {"登錄號": "TME-0002", "索書號": "020", "特藏": "", "書名": "特藏部管理規章", "摘要": "規定特藏資料之收藏與調閱。研究成果未經中央同意發表者，依本規章收藏，不得銷毀。特藏部管理員由北方本部指派，代碼以 B 起首。", "狀態": "現行", "公開": "是"}, {"登錄號": "TME-0003", "索書號": "060", "特藏": "", "書名": "魔法協會沿革", "摘要": "北方魔法組織之起源，以及接受中央資助後設立學校、派駐人力至各區的經過。", "狀態": "書名暫定", "公開": "是"}, {"登錄號": "TME-0004", "索書號": "580", "特藏": "", "書名": "中央資助協議", "摘要": "中央資助研究經費及學校、協會擴展經費之協議。研究須經中央同意始得發表。", "狀態": "書名暫定", "公開": "是"}, {"登錄號": "TME-0005", "索書號": "520", "特藏": "", "書名": "協會學院教學綱要", "摘要": "教導中央適性者學習魔法之課程規劃。", "狀態": "書名暫定", "公開": "是"}, {"登錄號": "TME-0006", "索書號": "350", "特藏": "", "書名": "北境地脈考", "摘要": "考察北方靈力為全境最佳之成因。", "狀態": "書名暫定", "公開": "是"}, {"登錄號": "TME-0007", "索書號": "470", "特藏": "", "書名": "器物與魔力之反應條件", "摘要": "器物與魔法發生反應、召喚出容器共生種之條件研究。", "狀態": "書名暫定", "公開": "是"}, {"登錄號": "TME-0008", "索書號": "384", "特藏": "", "書名": "容器共生種之啟動與收回", "摘要": "各物種啟閉條件之觀測與整理。", "狀態": "書名暫定", "公開": "是"}, {"登錄號": "TME-0009", "索書號": "384", "特藏": "禁", "書名": "無法收回案例紀錄", "摘要": "（內容限特藏部管理員查閱）", "狀態": "書名暫定", "公開": "是"}, {"登錄號": "TME-0010", "索書號": "389.109", "特藏": "", "書名": "容器共生種發現史", "摘要": "歷次發現與登錄紀錄，含來歷不明之青花瓷種。", "狀態": "書名暫定", "公開": "是"}], "classes": [{"類號": "000", "類名": "魔法通論與原典", "English": "General Magic & Origins", "層級": "大類", "上位類": "", "說明": "知識起源"}, {"類號": "010", "類名": "魔法書目學", "English": "", "層級": "二級", "上位類": "000", "說明": ""}, {"類號": "020", "類名": "魔法圖書館學（館藏管理規章）", "English": "", "層級": "二級", "上位類": "000", "說明": ""}, {"類號": "030", "類名": "原典研究", "English": "", "層級": "二級", "上位類": "000", "說明": ""}, {"類號": "040", "類名": "魔法百科（TME 本書）", "English": "", "層級": "二級", "上位類": "000", "說明": ""}, {"類號": "050", "類名": "魔法期刊", "English": "", "層級": "二級", "上位類": "000", "說明": ""}, {"類號": "060", "類名": "魔法學會與結社", "English": "", "層級": "二級", "上位類": "000", "說明": ""}, {"類號": "070", "類名": "魔法論叢", "English": "", "層級": "二級", "上位類": "000", "說明": ""}, {"類號": "080", "類名": "魔法叢書", "English": "", "層級": "二級", "上位類": "000", "說明": ""}, {"類號": "090", "類名": "古典咒典", "English": "", "層級": "二級", "上位類": "000", "說明": ""}, {"類號": "100", "類名": "心靈與感知", "English": "Spirit & Perception", "層級": "大類", "上位類": "", "說明": "心靈覺醒，感知魔力"}, {"類號": "110", "類名": "魔力本源論", "English": "", "層級": "二級", "上位類": "100", "說明": ""}, {"類號": "120", "類名": "本界哲學流派", "English": "", "層級": "二級", "上位類": "100", "說明": ""}, {"類號": "130", "類名": "東方秘學", "English": "", "層級": "二級", "上位類": "100", "說明": ""}, {"類號": "140", "類名": "異界哲學", "English": "", "層級": "二級", "上位類": "100", "說明": ""}, {"類號": "150", "類名": "術式邏輯", "English": "", "層級": "二級", "上位類": "100", "說明": ""}, {"類號": "160", "類名": "形上魔法學（存在與虛無）", "English": "", "層級": "二級", "上位類": "100", "說明": ""}, {"類號": "170", "類名": "魔法心理學（夢境、記憶、幻覺）", "English": "", "層級": "二級", "上位類": "100", "說明": ""}, {"類號": "180", "類名": "感知美學", "English": "", "層級": "二級", "上位類": "100", "說明": ""}, {"類號": "190", "類名": "魔法倫理", "English": "", "層級": "二級", "上位類": "100", "說明": ""}, {"類號": "200", "類名": "神性與信仰", "English": "Divinity & Faith", "層級": "大類", "上位類": "", "說明": "對神性產生敬畏"}, {"類號": "210", "類名": "比較神學", "English": "", "層級": "二級", "上位類": "200", "說明": ""}, {"類號": "220", "類名": "星辰信仰", "English": "", "層級": "二級", "上位類": "200", "說明": ""}, {"類號": "230", "類名": "自然神信仰", "English": "", "層級": "二級", "上位類": "200", "說明": ""}, {"類號": "240", "類名": "光明教團", "English": "", "層級": "二級", "上位類": "200", "說明": ""}, {"類號": "250", "類名": "深淵信仰", "English": "", "層級": "二級", "上位類": "200", "說明": ""}, {"類號": "260", "類名": "祖靈與家神", "English": "", "層級": "二級", "上位類": "200", "說明": ""}, {"類號": "270", "類名": "其他信仰", "English": "", "層級": "二級", "上位類": "200", "說明": ""}, {"類號": "280", "類名": "神話學", "English": "", "層級": "二級", "上位類": "200", "說明": ""}, {"類號": "290", "類名": "占卜與術數", "English": "", "層級": "二級", "上位類": "200", "說明": ""}, {"類號": "300", "類名": "自然魔法學", "English": "Natural Magic Sciences", "層級": "大類", "上位類": "", "說明": "理解自然魔法"}, {"類號": "310", "類名": "數理魔法（符文數學、術式幾何）", "English": "", "層級": "二級", "上位類": "300", "說明": ""}, {"類號": "320", "類名": "星象學", "English": "", "層級": "二級", "上位類": "300", "說明": ""}, {"類號": "330", "類名": "元素魔法（地、水、火、風）", "English": "", "層級": "二級", "上位類": "300", "說明": ""}, {"類號": "340", "類名": "煉金學", "English": "", "層級": "二級", "上位類": "300", "說明": ""}, {"類號": "350", "類名": "地脈與礦石", "English": "", "層級": "二級", "上位類": "300", "說明": ""}, {"類號": "360", "類名": "生命魔法總論", "English": "", "層級": "二級", "上位類": "300", "說明": ""}, {"類號": "370", "類名": "魔法植物學", "English": "", "層級": "二級", "上位類": "300", "說明": ""}, {"類號": "380", "類名": "幻想生物學", "English": "", "層級": "二級", "上位類": "300", "說明": ""}, {"類號": "390", "類名": "異種族人類學", "English": "", "層級": "二級", "上位類": "300", "說明": ""}, {"類號": "400", "類名": "應用魔法", "English": "Applied Magic", "層級": "大類", "上位類": "", "說明": "把魔法拿來用"}, {"類號": "410", "類名": "魔藥與治癒", "English": "", "層級": "二級", "上位類": "400", "說明": ""}, {"類號": "420", "類名": "家事魔法（料理、食譜、居家結界）", "English": "", "層級": "二級", "上位類": "400", "說明": ""}, {"類號": "430", "類名": "魔法農藝與畜牧", "English": "", "層級": "二級", "上位類": "400", "說明": ""}, {"類號": "440", "類名": "魔像與構裝工程", "English": "", "層級": "二級", "上位類": "400", "說明": ""}, {"類號": "450", "類名": "魔礦冶煉", "English": "", "層級": "二級", "上位類": "400", "說明": ""}, {"類號": "460", "類名": "煉金化工", "English": "", "層級": "二級", "上位類": "400", "說明": ""}, {"類號": "470", "類名": "魔法器物與容器工藝（含召喚反應技術）", "English": "", "層級": "二級", "上位類": "400", "說明": ""}, {"類號": "480", "類名": "魔法商業", "English": "", "層級": "二級", "上位類": "400", "說明": ""}, {"類號": "490", "類名": "魔法經營管理", "English": "", "層級": "二級", "上位類": "400", "說明": ""}, {"類號": "500", "類名": "魔法文明與社會", "English": "Societal Magic & Law", "層級": "大類", "上位類": "", "說明": "形成魔法社會"}, {"類號": "510", "類名": "魔力統計", "English": "", "層級": "二級", "上位類": "500", "說明": ""}, {"類號": "520", "類名": "魔法教育（學院制度）", "English": "", "層級": "二級", "上位類": "500", "說明": ""}, {"類號": "530", "類名": "禮俗與節慶", "English": "", "層級": "二級", "上位類": "500", "說明": ""}, {"類號": "540", "類名": "魔法社會學", "English": "", "層級": "二級", "上位類": "500", "說明": ""}, {"類號": "550", "類名": "魔法經濟", "English": "", "層級": "二級", "上位類": "500", "說明": ""}, {"類號": "560", "類名": "魔晶財政", "English": "", "層級": "二級", "上位類": "500", "說明": ""}, {"類號": "570", "類名": "魔法政治", "English": "", "層級": "二級", "上位類": "500", "說明": ""}, {"類號": "580", "類名": "魔法法律與跨國協定", "English": "", "層級": "二級", "上位類": "500", "說明": ""}, {"類號": "590", "類名": "戰鬥魔法與軍事", "English": "", "層級": "二級", "上位類": "500", "說明": ""}, {"類號": "600", "類名": "本界史地", "English": "History & Geography of This Realm", "層級": "大類", "上位類": "", "說明": "記錄本界歷史"}, {"類號": "610", "類名": "本界通史", "English": "", "層級": "二級", "上位類": "600", "說明": ""}, {"類號": "620", "類名": "紀元斷代史", "English": "", "層級": "二級", "上位類": "600", "說明": ""}, {"類號": "630", "類名": "魔法文化史", "English": "", "層級": "二級", "上位類": "600", "說明": ""}, {"類號": "640", "類名": "諸國外交史", "English": "", "層級": "二級", "上位類": "600", "說明": ""}, {"類號": "650", "類名": "史料與檔案", "English": "", "層級": "二級", "上位類": "600", "說明": ""}, {"類號": "660", "類名": "本界地理", "English": "", "層級": "二級", "上位類": "600", "說明": ""}, {"類號": "670", "類名": "地方誌", "English": "", "層級": "二級", "上位類": "600", "說明": ""}, {"類號": "680", "類名": "名勝與遺跡誌", "English": "", "層級": "二級", "上位類": "600", "說明": ""}, {"類號": "690", "類名": "旅行與遊記", "English": "", "層級": "二級", "上位類": "600", "說明": ""}, {"類號": "700", "類名": "異界與位面史地", "English": "Planes & Otherworlds", "層級": "大類", "上位類": "", "說明": "探索異界"}, {"類號": "710", "類名": "位面總論與座標", "English": "", "層級": "二級", "上位類": "700", "說明": ""}, {"類號": "720", "類名": "星海與虛空", "English": "", "層級": "二級", "上位類": "700", "說明": ""}, {"類號": "730", "類名": "元素位面", "English": "", "層級": "二級", "上位類": "700", "說明": ""}, {"類號": "740", "類名": "夢境位面", "English": "", "層級": "二級", "上位類": "700", "說明": ""}, {"類號": "750", "類名": "靈界與冥界", "English": "", "層級": "二級", "上位類": "700", "說明": ""}, {"類號": "760", "類名": "深淵位面", "English": "", "層級": "二級", "上位類": "700", "說明": ""}, {"類號": "770", "類名": "失落位面", "English": "", "層級": "二級", "上位類": "700", "說明": ""}, {"類號": "780", "類名": "傳記（人物誌）", "English": "", "層級": "二級", "上位類": "700", "說明": ""}, {"類號": "790", "類名": "考古與遺物", "English": "", "層級": "二級", "上位類": "700", "說明": ""}, {"類號": "800", "類名": "咒語與魔法文學", "English": "Incantation & Literature", "層級": "大類", "上位類": "", "說明": "留下咒語與傳說"}, {"類號": "810", "類名": "魔法文學總論", "English": "", "層級": "二級", "上位類": "800", "說明": ""}, {"類號": "820", "類名": "本界文學", "English": "", "層級": "二級", "上位類": "800", "說明": ""}, {"類號": "830", "類名": "咒文總集", "English": "", "層級": "二級", "上位類": "800", "說明": ""}, {"類號": "840", "類名": "個人咒文集", "English": "", "層級": "二級", "上位類": "800", "說明": ""}, {"類號": "850", "類名": "傳說與民間故事", "English": "", "層級": "二級", "上位類": "800", "說明": ""}, {"類號": "860", "類名": "東方異國文學", "English": "", "層級": "二級", "上位類": "800", "說明": ""}, {"類號": "870", "類名": "異界文學", "English": "", "層級": "二級", "上位類": "800", "說明": ""}, {"類號": "880", "類名": "古文字與失落語言", "English": "", "層級": "二級", "上位類": "800", "說明": ""}, {"類號": "890", "類名": "魔法通訊與新聞", "English": "", "層級": "二級", "上位類": "800", "說明": ""}, {"類號": "900", "類名": "幻術與藝術魔法", "English": "Illusion & Magical Arts", "層級": "大類", "上位類": "", "說明": "昇華為藝術"}, {"類號": "910", "類名": "音律魔法", "English": "", "層級": "二級", "上位類": "900", "說明": ""}, {"類號": "920", "類名": "魔法建築", "English": "", "層級": "二級", "上位類": "900", "說明": ""}, {"類號": "930", "類名": "雕塑與魔偶藝術", "English": "", "層級": "二級", "上位類": "900", "說明": ""}, {"類號": "940", "類名": "魔法書畫（附魔繪畫）", "English": "", "層級": "二級", "上位類": "900", "說明": ""}, {"類號": "950", "類名": "映像魔法", "English": "", "層級": "二級", "上位類": "900", "說明": ""}, {"類號": "960", "類名": "紋章與裝飾魔法", "English": "", "層級": "二級", "上位類": "900", "說明": ""}, {"類號": "970", "類名": "魔法工藝美術", "English": "", "層級": "二級", "上位類": "900", "說明": ""}, {"類號": "980", "類名": "幻象劇場", "English": "", "層級": "二級", "上位類": "900", "說明": ""}, {"類號": "990", "類名": "遊藝與魔法遊戲", "English": "", "層級": "二級", "上位類": "900", "說明": ""}, {"類號": "381", "類名": "幻想生物形態學", "English": "", "層級": "三級", "上位類": "380", "說明": "外觀、體型、形態變化"}, {"類號": "382", "類名": "幻想生物解剖學", "English": "", "層級": "三級", "上位類": "380", "說明": "內部構造、魔力核心"}, {"類號": "383", "類名": "魔力代謝學", "English": "", "層級": "三級", "上位類": "380", "說明": "魔力的吸收、轉換與消耗"}, {"類號": "384", "類名": "應用幻想生物學", "English": "", "層級": "三級", "上位類": "380", "說明": "啟動、收回、使役、飼育之研究"}, {"類號": "385", "類名": "棲地與分佈", "English": "", "層級": "三級", "上位類": "380", "說明": "各地區、各位面的分佈"}, {"類號": "386", "類名": "元素化身與靈質類", "English": "", "層級": "三級", "上位類": "380", "說明": "最早出現，世界誕生時魔力自然凝結而成"}, {"類號": "387", "類名": "原始幻想種", "English": "", "層級": "三級", "上位類": "380", "說明": "龍、獨角獸、鳳凰等自然演化之幻想種"}, {"類號": "388", "類名": "擬態、寄生與混合類", "English": "", "層級": "三級", "上位類": "380", "說明": "依附或混合其他生物而生"}, {"類號": "389", "類名": "器物共生類", "English": "", "層級": "三級", "上位類": "380", "說明": "最晚出現，須先有人造器物與魔法"}, {"類號": "389.1", "類名": "容器共生種", "English": "Vessel-Dwellers", "層級": "四級", "上位類": "389", "說明": "器物與魔法發生反應後出現之生物"}]};
+
+/* ===== 資料 ===== */
+function parseCSV(t){
+  const rows=[];let row=[],f="",q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){ if(c=='"'){ if(t[i+1]=='"'){f+='"';i++} else q=false } else f+=c }
+    else if(c=='"') q=true;
+    else if(c==','){row.push(f);f=""}
+    else if(c=='\n'||c=='\r'){ if(c=='\r'&&t[i+1]=='\n')i++; row.push(f);rows.push(row);row=[];f="" }
+    else f+=c }
+  if(f!==""||row.length){row.push(f);rows.push(row)}
+  const h=rows.shift()||[];
+  return rows.filter(r=>r.some(x=>x!=="")).map(r=>Object.fromEntries(h.map((k,i)=>[k.trim(),(r[i]||"").trim()])));
+}
+async function loadSheet(name){
+  const url=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(name)}`;
+  const r=await fetch(url); if(!r.ok) throw new Error(r.status);
+  const t=await r.text(); if(t.trim().startsWith("<")) throw new Error("not csv");
+  return parseCSV(t);
+}
+let DB=null;
+async function loadAll(){
+  try{
+    const [sp,bk,cl]=await Promise.all(["物種條目","館藏書目","類目表"].map(loadSheet));
+    if(!sp.length||!cl.length) throw new Error("empty");
+    DB={species:sp,books:bk,classes:cl}; document.getElementById("src").textContent="資料來源：線上資料庫";
+  }catch(e){
+    DB=JSON.parse(JSON.stringify(FALLBACK)); document.getElementById("src").textContent="資料來源：離線館藏";
+  }
+  DB.species=DB.species.filter(s=>s["索書號"]&&s["公開"]!=="否");
+  DB.books=DB.books.filter(b=>b["登錄號"]&&b["公開"]!=="否");
+  DB.classes.forEach(c=>c["類號"]=c["類號"].replace(/^'/,""));
+  DB.books.forEach(b=>b["索書號"]=b["索書號"].replace(/^'/,""));
+}
+
+/* ===== 工具 ===== */
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const slug=c=>c.replace(/\./g,"-");
+const bySlug=s=>DB.species.find(x=>slug(x["索書號"])===s);
+const bookById=id=>DB.books.find(b=>b["登錄號"]===id);
+const isBan=b=>b["特藏"]==="禁";
+function callTag(code,ban){return `<span class="call${ban?" ban":""}">${ban?"禁 ":""}${esc(code)}</span>`}
+function tags(s){return (s["標籤"]||"").split(/[、,，]/).filter(Boolean).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}
+function pic(s){
+  return s["圖片"]?`<img src="${IMG_DIR}${esc(s["圖片"])}" alt="${esc(s["物種名"])}" loading="lazy">`:`<div class="placeholder">觀測中</div>`;
+}
+function classOf(code){ // 最長前綴比對
+  const c=code.replace(/^M/,"");
+  let best=null; for(const k of DB.classes){const n=k["類號"]; if(c.startsWith(n)&&(!best||n.length>best["類號"].length)) best=k}
+  return best;
+}
+function ancestors(cls){const out=[];let c=cls;while(c){out.unshift(c);c=DB.classes.find(k=>k["類號"]===c["上位類"])}return out}
+function refsTo(s){return (s["參見"]||"").split(/[;；]/).map(x=>x.trim()).filter(Boolean).map(bookById).filter(Boolean)}
+
+/* ===== 頁面 ===== */
+const V={};
+V[""]=()=>`
+  <h1>魔法百科全書</h1>
+  <p class="lead">The Magical Encyclopedia · 魔法協會 編</p>
+  <div class="panel desk"><div class="strip">${DB.species.filter(x=>x["圖片"]).map(x=>`<a href="#sp-${slug(x["索書號"])}" title="${esc(x["物種名"])}">${pic(x)}</a>`).join("")}</div></div>
+  <div class="panel preface">
+    <p>魔法之發展變動不居，今日所用之術式，明日或已失效；今日未名之物，明日或已遍及各地。</p>
+    <p>本會自承中央資助以來，以蒐集、研究、記錄為本務，凡可觀測之現象與生物，皆應編目入藏，以備後世查考。本書依 MEC 魔法百科全書編目系統編排，由知識起源始，終於藝術。</p>
+    <p class="sign">魔法協會 特藏部　謹識</p>
+  </div>
+  <div class="entry-grid">
+    <a class="panel" href="#species"><span>生物圖鑑</span><b><span class="stat">${DB.species.length}</span> 種已登錄</b><span>容器共生種觀測條目</span></a>
+    <a class="panel" href="#browse"><span>分類瀏覽</span><b>0～9 大類</b><span>依 MEC 類目逐層查閱</span></a>
+    <a class="panel" href="#books"><span>館藏書目</span><b><span class="stat">${DB.books.length}</span> 冊</b><span>研究、規章與史料</span></a>
+    <a class="panel" href="#search"><span>館藏檢索</span><b>OPAC</b><span>以名稱、學名或索書號查詢</span></a>
+  </div>`;
+
+V.species=(arg)=>{
+  if(arg) return speciesPage(bySlug(arg));
+  return `<h1>生物圖鑑</h1><p class="lead">389.1 容器共生種 · 依索書號排列</p>
+  <div class="cards">${[...DB.species].sort((a,b)=>a["索書號"].localeCompare(b["索書號"])).map(s=>`
+    <a class="card panel" href="#sp-${slug(s["索書號"])}">
+      <div class="pic">${pic(s)}</div>
+      <div>${callTag(s["索書號"])}</div>
+      <div class="nm">${esc(s["物種名"])} <small>${esc(s["暱稱"])}</small></div>
+      <div class="la">${esc(s["學名"])}</div>
+      <div>${tags(s)}</div>
+    </a>`).join("")}</div>`;
+};
+function speciesPage(s){
+  if(!s) return `<p>查無此條目。<a href="#species">回到圖鑑</a></p>`;
+  const cls=classOf(s["索書號"]);
+  const path=cls?ancestors(cls).map(c=>`<a href="#browse-${slug(c["類號"])}">${esc(c["類號"])} ${esc(c["類名"])}</a>`).join(" › "):"";
+  const refs=refsTo(s);
+  const row=(k,v)=>v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:"";
+  return `<div class="crumb">${path}</div>
+  <div class="sp-head">${callTag(s["索書號"])}<h1>${esc(s["物種名"])}</h1><span class="en">— ${esc(s["暱稱"])} <i>${esc(s["學名"])}</i></span></div>
+  <div class="sp">
+    <div class="panel fig">${pic(s)}</div>
+    <div class="panel obs">
+      <h3>觀測數據</h3>
+      <div style="text-align:center">${tags(s)}</div>
+      <dl class="data">
+        ${row("介質",s["介質"])}
+        ${row("分類",[s["形態（綱）"],s["材質（目）"],s["介質（屬）"]].filter(Boolean).join("｜"))}
+        ${row("能量純度",s["能量純度"])}
+        ${row("型態",s["型態"])}
+        ${row("啟閉",s["啟閉"])}
+        ${row("體型",s["體型"])}
+        ${row("起源",s["起源"])}
+      </dl>
+      ${s["補充"]?`<div class="note">◇ 補充：${esc(s["補充"])}</div>`:""}
+    </div>
+  </div>
+  ${refs.length?`<h2>參見</h2><ul class="refs">${refs.map(b=>`<li>${callTag(b["索書號"],isBan(b))} 《${esc(b["書名"])}》${isBan(b)?` <span class="redact">限特藏部管理員查閱</span>`:""}</li>`).join("")}</ul>`:""}`;
+}
+
+V.books=()=>`<h1>館藏書目</h1><p class="lead">依索書號排列。標有「禁」字者為特藏資料，內容不予公開。</p>
+  <table class="list"><thead><tr><th style="width:110px">索書號</th><th>書名與摘要</th><th style="width:100px">登錄號</th></tr></thead><tbody>
+  ${[...DB.books].sort((a,b)=>a["索書號"].localeCompare(b["索書號"],undefined,{numeric:true})).map(b=>{
+    const rel=DB.species.filter(s=>refsTo(s).includes(b));
+    return `<tr class="${isBan(b)?"ban":""}"><td>${callTag(b["索書號"],isBan(b))}</td>
+    <td>${isBan(b)?`<span class="ban-mark">禁</span>`:""}<b>《${esc(b["書名"])}》</b>${b["狀態"]?` <span class="tag">${esc(b["狀態"])}</span>`:""}<br>
+    ${isBan(b)?`<span class="redact">權限不足，限特藏部管理員查閱</span>`:`<span style="color:var(--sub)">${esc(b["摘要"])}</span>`}
+    ${rel.length?`<div style="font-size:13px;margin-top:4px">相關條目：${rel.map(s=>`<a href="#sp-${slug(s["索書號"])}">${esc(s["物種名"])}</a>`).join("、")}</div>`:""}</td>
+    <td style="font-family:Georgia,serif;font-size:14px">${esc(b["登錄號"])}</td></tr>`}).join("")}
+  </tbody></table>`;
+
+V.browse=(open)=>{
+  const items=[...DB.species.map(s=>({code:s["索書號"],label:`${s["物種名"]} ${s["暱稱"]}`,href:`#species/${slug(s["索書號"])}`,ban:false})),
+               ...DB.books.map(b=>({code:b["索書號"],label:`《${b["書名"]}》`,href:"#books",ban:isBan(b)}))];
+  const own={}; items.forEach(it=>{const c=classOf(it.code); if(c)(own[c["類號"]]=own[c["類號"]]||[]).push(it)});
+  const kids=code=>DB.classes.filter(c=>c["上位類"]===code).sort((a,b)=>a["類號"].localeCompare(b["類號"]));
+  const total=code=>(own[code]||[]).length+kids(code).reduce((n,k)=>n+total(k["類號"]),0);
+  const openSet=new Set(open?ancestors(DB.classes.find(c=>c["類號"]===open)||{}).map(c=>c["類號"]):[]);
+  const render=list=>`<ul class="tree">${list.map(c=>{
+    const n=total(c["類號"]),ch=kids(c["類號"]),o=openSet.has(c["類號"]);
+    return `<li><div class="node${n?"":" empty"}" ${n?`data-c="${c["類號"]}"`:""}><span class="tw">${n?(o?"▾":"▸"):""}</span><span class="code">${esc(c["類號"])}</span><span>${esc(c["類名"])}</span><span class="cnt">${n?n+" 筆":"尚未收錄"}</span></div>
+    ${o?`${own[c["類號"]]?`<div class="holdings">${own[c["類號"]].map(it=>`<a href="${it.href}">${callTag(it.code,it.ban)} ${esc(it.label)}</a>`).join("")}</div>`:""}${ch.length?render(ch):""}`:""}</li>`}).join("")}</ul>`;
+  return `<h1>分類瀏覽</h1><p class="lead">MEC 依生命旅程排列：知識起源 → 心靈 → 信仰 → 自然 → 應用 → 社會 → 本界 → 異界 → 文學 → 藝術</p>
+  <div class="panel" style="padding:12px 10px">${render(DB.classes.filter(c=>c["層級"]==="大類"))}</div>`;
+};
+
+V.search=()=>`<h1>館藏檢索</h1><p class="lead">輸入物種名、暱稱、學名、介質、書名或索書號。</p>
+  <div class="searchbar"><input id="q" placeholder="例如：墨水、Celadon、389.1、啟動" autofocus></div><div id="res"></div>`;
+function doSearch(q){
+  q=q.trim().toLowerCase(); const el=document.getElementById("res"); if(!q){el.innerHTML="";return}
+  const hit=o=>Object.values(o).some(v=>String(v).toLowerCase().includes(q));
+  const sp=DB.species.filter(hit), bk=DB.books.filter(b=>hit({a:b["書名"],b:b["索書號"],c:b["登錄號"],d:isBan(b)?"":b["摘要"]}));
+  el.innerHTML=`<p style="color:var(--sub)">共 ${sp.length+bk.length} 筆</p>`+
+   sp.map(s=>`<a class="result panel" href="#sp-${slug(s["索書號"])}"><span class="kind">條目</span>${callTag(s["索書號"])} <b>${esc(s["物種名"])}</b> ${esc(s["暱稱"])} <i style="color:var(--sub)">${esc(s["學名"])}</i></a>`).join("")+
+   bk.map(b=>`<a class="result panel" href="#books"><span class="kind">書目</span>${callTag(b["索書號"],isBan(b))} <b>《${esc(b["書名"])}》</b> <span style="color:var(--sub)">${esc(b["登錄號"])}</span></a>`).join("");
+}
+
+V.guide=()=>`<h1>凡例</h1><p class="lead">如何閱讀本書的索書號</p>
+  <div class="panel guide-code"><span class="c1">M389.1</span><span class="c2">1</span><span class="c3">3</span><span class="c4">1</span><span class="c5">-B</span><span class="c6">/1</span></div>
+  <table class="list" style="margin-top:14px"><tbody>
+    <tr><td><span class="call">M389.1</span></td><td>容器共生種。M 為 MEC 前綴，389 器物共生類，.1 容器共生種</td></tr>
+    <tr><td style="border-left:4px solid var(--gold)">綱 1</td><td>形態：1 液態感應種、2 硬質附著種、3 氣態懸浮種</td></tr>
+    <tr><td style="border-left:4px solid #5B7A6A">目 3</td><td>介質材質：0 純淨、1 粗製、2 結晶、3 書寫色彩、4 木質植物、5 精緻工藝、6 油脂膠質、7 食事發酵、8 煉金魔藥、9 貴重金屬</td></tr>
+    <tr><td style="border-left:4px solid #4E5F8A">屬 1</td><td>具體介質，例如墨水、茶湯、青花瓷。0 保留為總論</td></tr>
+    <tr><td style="border-left:4px solid var(--maroon)">-B</td><td>變種。例：硃砂種為墨水種之變種</td></tr>
+    <tr><td style="border-left:4px solid var(--mute)">/1</td><td>能量純度：天然級省略，/1 精煉級、/2 靈魂契約級、/3 禁忌混沌級</td></tr>
+  </tbody></table>
+  <h2>容器共生種</h2>
+  <p>器物與魔法發生反應後出現之生物。經研究可被啟動、收回，部分個體無法收回。因須先有人造器物與魔法，為幻想生物中最晚出現之類群，列於 389。</p>
+  <h2>特藏標記「禁」</h2>
+  <p>具危險性或其他特殊性質之館藏，於索書號前加註「禁」字，仍依主題歸入各類。書名可供查閱，內容限特藏部管理員調閱。</p>
+  <h2>依學科分</h2>
+  <p>同一種生物的不同研究歸入不同類目：生物本身入 389.1，啟動、收回之研究入 384，召喚反應技術入 470。</p>`;
+
+/* ===== 路由 ===== */
+function route(){
+  let h=location.hash.replace(/^#\/?/,""),r=h,arg;
+  if(h.startsWith("sp-")){r="species";arg=h.slice(3)} else if(h.startsWith("browse-")){r="browse";arg=h.slice(7).replace(/-/g,".")}
+  const key=V[r]?r:"";
+  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.r===key));
+  document.getElementById("app").innerHTML=V[key](arg);
+  window.scrollTo(0,0);
+  const q=document.getElementById("q"); if(q) q.addEventListener("input",e=>doSearch(e.target.value));
+  document.querySelectorAll(".node[data-c]").forEach(n=>n.onclick=()=>{
+    const c=n.dataset.c; const cur=location.hash.startsWith("#browse-")?location.hash.slice(8).replace(/-/g,"."):"";
+    const up=(DB.classes.find(k=>k["類號"]===c)["上位類"]||"");
+    location.hash = cur===c ? (up?"#browse-"+slug(up):"#browse") : "#browse-"+slug(c);
+  });
+}
+window.addEventListener("hashchange",route);
+loadAll().then(route);
+</script>
+</body>
+</html>
