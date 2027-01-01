@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>祥安宮抽籤</title>
+<meta name="claude:search" content="祥安宮的線上抽籤頁。搖一搖長著羊角的籤筒，掉出一支籤，打開一張復古紅色籤紙，共十二支，抽過的會收進籤簿。深紅色廟埕、燈籠與羊的線上求籤小遊戲，fortune stick、omikuji、kau cim。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;900&display=swap">
+<style>
+:root{--bg:#5e1715;--wall:#8a2822;--paper:#dd8a84;--pale:#ffe3d3;--ink:#45110f;--gold:#f6b93f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--pale);font:500 17px/1.6 "Noto Serif TC","Songti TC",PMingLiU,serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--pale);outline-offset:3px}
+p{margin:0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+main{position:relative;min-height:min(100svh,920px);display:flex;flex-direction:column;align-items:center;padding:14px 16px 26px;overflow:hidden;background:radial-gradient(ellipse 75% 50% at 50% 52%,#b23a2c,var(--wall) 55%,var(--bg))}
+h1{margin:0;width:min(330px,66vw);line-height:0;z-index:1}h1 img{width:100%;height:auto}
+.lan{position:absolute;top:0;width:clamp(62px,14vw,130px);transform-origin:50% 0;animation:sway 5s ease-in-out infinite alternate}
+.lan.l{left:max(8px,calc(50% - 440px))}.lan.r{right:max(8px,calc(50% - 440px));animation-delay:-2.5s}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+.ask{z-index:1;margin-top:8px;text-align:center}
+#tube{position:relative;z-index:1;flex:1;min-height:270px;width:min(400px,92vw);padding:0;border:0;background:none;display:grid;place-items:end center;border-radius:20px}
+#tube svg{width:100%;height:100%;max-height:430px;overflow:visible;display:block}
+#cup{transform-origin:200px 380px;transform-box:view-box}
+.go #cup{animation:shake .22s linear infinite}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg) translateY(-6px)}75%{transform:rotate(9deg) translateY(-6px)}}
+.go .s{animation:hop .2s ease-in-out infinite alternate}
+@keyframes hop{to{transform:translateY(-16px)}}
+.table{position:absolute;inset:auto 0 0;height:150px;background:var(--ink);border-top:12px solid var(--gold)}
+#draw{z-index:1;margin-top:14px;min-height:54px;padding:8px 44px;border:0;border-radius:6px;background:var(--gold);color:var(--ink);font-weight:900;font-size:21px}
+#draw:hover{background:#ffce68}#draw:disabled{opacity:.6;cursor:default}
+</style>
+<main>
+<svg class="lan l" viewBox="0 0 120 250" aria-hidden="true"><use href="#lt"/><text x="60" y="118">未</text><text x="60" y="153">央</text></svg>
+<svg class="lan r" viewBox="0 0 120 250" aria-hidden="true"><use href="#lt"/><text x="60" y="118">未</text><text x="60" y="153">艾</text></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g"><stop stop-color="#ffcf62"/><stop offset="1" stop-color="#e5702c"/></linearGradient>
+<g id="lt"><path d="M60 0V60" stroke="#45110f" stroke-width="4"/><path d="M60 198V238M52 200V230M68 200V230" stroke="#f6b93f" stroke-width="4"/><path d="M38 66C-6 84-6 176 38 194H82C126 176 126 84 82 66Z" fill="url(#g)"/><path d="M42 66C20 90 20 170 42 194M78 66C100 90 100 170 78 194" fill="none" stroke="#a8401c" stroke-width="2"/><path d="M34 56H86V70H34ZM34 190H86V204H34Z" fill="#45110f"/></g></defs></svg>
+<style>.lan text{font-size:32px;font-weight:900;text-anchor:middle;fill:#45110f}</style>
+<h1><img src="crest.png" alt="祥安宮" width="590" height="320"></h1>
+<p class="ask" id="ask" aria-live="polite">心裡想一件事，再搖籤筒</p>
+<div class="table"></div>
+<button id="tube" aria-label="搖籤筒"><svg viewBox="0 0 400 400" aria-hidden="true">
+<ellipse cx="200" cy="386" rx="120" ry="13" fill="#2a0908"/>
+<g id="cup"><ellipse cx="200" cy="186" rx="80" ry="20" fill="#2a0908"/>
+<g id="sticks"></g>
+<g id="one" style="opacity:0"><rect x="186" y="40" width="28" height="270" rx="5" fill="#ffe3a6"/><path d="M186 45q0-5 5-5h18q5 0 5 5v17h-28z" fill="#c8321f"/><text id="n1" x="200" y="92">甲</text><text id="n2" x="200" y="117">子</text></g>
+<path d="M120 186C120 212 280 212 280 186L268 376C262 392 138 392 132 376Z" fill="#c8321f"/>
+<path d="M244 204Q272 198 280 186L268 376Q262 386 236 389Z" fill="#8f1f16"/>
+<path d="M131 352C140 368 260 368 269 352L268 370C260 386 140 386 132 370Z" fill="#f6b93f"/>
+<rect x="166" y="244" width="68" height="84" rx="5" fill="#ffe3d3"/><text x="200" y="304" style="font-size:52px">籤</text>
+<g id="horn"><path d="M132 214C84 168 22 206 34 262C44 310 108 308 108 264C108 236 72 232 70 258C70 268 78 272 84 266" fill="none" stroke="#45110f" stroke-width="34" stroke-linecap="round"/><path d="M132 214C84 168 22 206 34 262C44 310 108 308 108 264C108 236 72 232 70 258C70 268 78 272 84 266" fill="none" stroke="#f3cf9a" stroke-width="25" stroke-linecap="round"/><path d="M104 184L96 208M72 180L74 206M44 198L58 219M24 230L48 240M25 266L48 262M44 294L58 275M76 306L76 284M106 290L90 276" stroke="#a8683a" stroke-width="4" stroke-linecap="round"/></g><use href="#horn" transform="matrix(-1 0 0 1 400 0)"/>
+<g id="wool" fill="#fff1e4"></g></g></svg></button>
+<style>#cup text{font-size:22px;font-weight:900;text-anchor:middle;fill:#45110f}</style>
+<button id="draw">搖籤筒</button>
+</main>
+<style>
+.book{background:var(--ink);padding:22px 16px 30px;text-align:center}
+h2{margin:0 0 12px;font-size:20px;font-weight:900}
+#book{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:560px;margin:auto}
+#book button{min-height:62px;padding:4px;border:1px solid #8a4038;border-radius:4px;background:none;color:#d99a90;line-height:1.25;cursor:default}
+#book .got{background:var(--paper);border-color:var(--paper);color:var(--ink);font-weight:900;cursor:pointer}
+#book .got.king{background:var(--gold);border-color:var(--gold)}
+.note{margin-top:18px;font-size:14px;color:#e3aaa0}
+dialog{border:0;padding:14px;max-width:none;max-height:none;width:100%;height:100%;margin:0;background:#2a0908f2;color:var(--pale);text-align:center}
+dialog[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+dialog.king{background:#b9781cf5}
+#slip{display:block;width:auto;height:auto;max-width:min(92vw,520px);max-height:calc(100% - 112px);box-shadow:0 16px 40px #0009;animation:open .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes open{from{clip-path:inset(0 0 100% 0);transform:translateY(-24px)}to{clip-path:inset(0 -40px -60px -40px)}}
+.acts{display:flex;gap:10px}.acts button{min-height:48px;padding:6px 24px;border-radius:6px;border:2px solid var(--pale);background:none}
+.acts #again{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:900}.king #again{background:var(--pale);border-color:var(--pale)}
+.hint{font-size:14px}
+</style>
+<section class="book"><h2>籤簿 <span id="cnt">0</span>／12</h2><div id="book"></div>
+<p class="note">趣味籤，僅供娛樂，掉毛恕不負責</p></section>
+<dialog id="dlg" aria-label="抽到的籤"><img id="slip" alt=""><p class="hint">長按或按右鍵，可以把籤紙存下來</p><div class="acts"><button id="shut">收進籤簿</button><button id="again">再抽一支</button></div></dialog>
+<script>{
+// 籤的清單：檔名、籤名、給螢幕閱讀器的籤詩
+const L=[['jiazi','甲子','白紙落新羊，毛色細思量。角彎隨我意，從此有名堂。'],['jiayin','甲寅','初穿毛一身，推門見眾人。莫愁無識者，揮蹄便相親。'],['jiachen','甲辰','委託列成行，心急夜更長。好毛需慢畫，到手自生光。'],['jiawu','甲午','頭內熱似爐，逞強汗成珠。出門先飲水，歇罷再歡呼。'],['jiashen','甲申','見圖便動情，荷包日漸輕。羊毛休剪盡，留暖過冬行。'],['jiaxu','甲戌','獨自立風中，遙聞鈴響同。原來山那側，也有一群絨。'],['dingchou','丁丑','舊毛落滿床，莫怕失榮光。春來重長出，蓬鬆更勝常。'],['dingmao','丁卯','累了就低頭，讓人順毛揉。堅強非日日，撒嬌不用羞。'],['dingsi','丁巳','毛軟惹人憐，伸手問在先。一聲輕詢後，情誼更綿綿。'],['dingwei','丁未','金角映燈紅，百獸聚堂中。今年羊作主，福滿一身絨。'],['dingyou','丁酉','披上大狼裝，人前逞豪強。卸頭仍是我，柔軟又何妨。'],['dinghai','丁亥','聚罷天將晚，毛堆疊似山。今宵同取暖，明日各平安。']];
+const KEY='xiangan-got',$=i=>document.getElementById(i),wait=t=>new Promise(r=>setTimeout(r,t));
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let got=[],last='',busy=false;
+try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v))got=v.filter(k=>L.some(x=>x[0]===k))}catch{}
+$('sticks').innerHTML=[...Array(13)].map((_,i)=>{const x=134+i*10,y=72+(i*37%46),a=(i-6)*2.2;return `<g transform="rotate(${a} 200 300)"><g class="s" style="animation-delay:-${i*.07}s"><rect x="${x}" y="${y}" width="13" height="180" rx="3" fill="${i%2?'#f3cf9a':'#e0b273'}"/><rect x="${x}" y="${y}" width="13" height="15" rx="3" fill="#c8321f"/></g></g>`}).join('');
+$('wool').innerHTML=[...Array(9)].map((_,i)=>{const t=i/8*2-1;return `<circle cx="${200+t*82}" cy="${207-t*t*18}" r="${15+i%2*3}"/>`}).join('');
+function book(){$('cnt').textContent=got.length;$('book').innerHTML=L.map(([k,n])=>got.includes(k)?`<button class="got${k==='dingwei'?' king':''}" data-k="${k}" aria-label="看${n}籤">${n}</button>`:'<button disabled aria-label="還沒抽到">？</button>').join('')}
+const slipOf=async k=>{const i=new Image;i.src=k+'.jpg';try{await i.decode()}catch{}};
+function show(k){const x=L.find(x=>x[0]===k);$('slip').src=k+'.jpg';$('slip').alt=x[1]+'籤。'+x[2];$('dlg').classList.toggle('king',k==='dingwei');if(!$('dlg').open)$('dlg').showModal()}
+async function draw(){
+  if(busy)return;busy=true;$('draw').disabled=true;if($('dlg').open)$('dlg').close();
+  const pool=L.filter(x=>x[0]!==last),x=pool[Math.floor(Math.random()*pool.length)],ready=slipOf(x[0]);last=x[0];
+  $('n1').textContent=x[1][0];$('n2').textContent=x[1][1];$('ask').textContent='搖籤中…';
+  if(!calm){$('tube').classList.add('go');await wait(1500);$('tube').classList.remove('go');
+    $("ask").textContent="\u3000";
+    const a=$('one').animate([{opacity:1,transform:'translateY(60px)'},{opacity:1,transform:'translateY(-62px)',offset:.45,easing:'ease-in-out'},{opacity:1,transform:'translateY(-62px)'}],{duration:1100,easing:'cubic-bezier(.2,1.4,.4,1)',fill:'forwards'});
+    await wait(1250);await ready;a.cancel()}
+  else await ready;
+  if(!got.includes(x[0])){got.push(x[0]);try{localStorage.setItem(KEY,JSON.stringify(got))}catch{}}
+  book();show(x[0]);$('ask').textContent='心裡想一件事，再搖籤筒';$('draw').disabled=false;busy=false}
+$('tube').onclick=$('draw').onclick=$('again').onclick=draw;
+$('shut').onclick=()=>$('dlg').close();
+$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+$('book').onclick=e=>{const b=e.target.closest('[data-k]');if(b&&!busy)show(b.dataset.k)};
+book();
+}</script></body></html>
